@@ -39,7 +39,7 @@ jobs:
           <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
           </activity></application></manifest>
           EOF
-             - name: Buat aplikasi
+               - name: Buat aplikasi
           run: |
           cat > app/src/main/java/com/nyemus/app/MainActivity.java <<'EOF'
           package com.nyemus.app;
@@ -55,8 +55,8 @@ jobs:
           public void onBackPressed(){if(w.canGoBack())w.goBack();else super.onBackPressed();}}
           EOF
             - name: Bikin APK
-          run: gradle assembleDebug --stacktrace
+            run: gradle assembleDebug --stacktrace
           - uses: actions/upload-artifact@v4
-          with:
-            name: NyeMus-APK
-            path: app/build/outputs/apk/debug/app-debug.apk
+            with:
+              name: NyeMus-APK
+              path: app/build/outputs/apk/debug/app-debug.apk
