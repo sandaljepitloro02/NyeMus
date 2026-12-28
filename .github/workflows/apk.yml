@@ -12,3 +12,20 @@ jobs:
       - uses: gradle/actions/setup-gradle@v3
         with:
           gradle-version: 8.7
+      - name: Buat proyek
+        run: |
+          mkdir -p app/src/main/java/com/nyemus/app
+          cat > settings.gradle <<'EOF'
+          pluginManagement{repositories{google();mavenCentral();gradlePluginPortal()}}
+          dependencyResolutionManagement{repositories{google();mavenCentral()}}
+          rootProject.name='NyeMus'
+          include ':app'
+          EOF
+          cat > build.gradle <<'EOF'
+          plugins{id 'com.android.application' version '8.5.2' apply false}
+          EOF
+          cat > app/build.gradle <<'EOF'
+          plugins{id 'com.android.application'}
+          android{namespace 'com.nyemus.app';compileSdk 34
+          defaultConfig{applicationId 'com.nyemus.app';minSdk 24;targetSdk 34;versionCode 1;versionName '1.0'}}
+          EOF
